@@ -5,6 +5,7 @@ import { PartnerDialog } from "@/components/partner-dialog";
 
 const NAV_LINKS = [
   { href: "#the-problem", label: "The problem" },
+  { href: "#capabilities", label: "Capabilities" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#faq", label: "FAQ" },
 ] as const;
@@ -15,9 +16,9 @@ export function MozayxNavbar() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a href="#top" className="inline-flex items-center no-underline">
           <Image
-            src="/logo.png"
+            src="/logo.gif"
             alt="Mozayx"
-            width={152}
+            width={156}
             height={40}
             unoptimized
             className="h-9 w-auto object-contain sm:h-10"

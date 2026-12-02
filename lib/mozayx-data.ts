@@ -252,6 +252,137 @@ export const GET = protect(handler, {
   },
 ];
 
+export type CapabilityId =
+  | "private-clearing"
+  | "delivery-verification"
+  | "sla-protection"
+  | "provider-tiers"
+  | "resolver";
+
+export interface CapabilityPillar {
+  id: CapabilityId;
+  badge: string;
+  title: string;
+  summary: string;
+  audienceLabel: string;
+  highlights: string[];
+}
+
+export const CAPABILITY_PILLARS: CapabilityPillar[] = [
+  {
+    id: "private-clearing",
+    badge: "01 · Privacy & Budgets",
+    title: "Private Clearing & Spend Controls",
+    summary:
+      "Set per-call and daily agent limits, pay per call or per minute, and settle privately so outside observers cannot map which buyer pays which provider.",
+    audienceLabel: "For buyers & CFOs",
+    highlights: [
+      "Separate owner and agent keys enforce hard per-call and daily caps",
+      "Pay per single API request or open a streaming per-minute session budget",
+      "Private clearing prevents competitors from tracking your provider spend",
+    ],
+  },
+  {
+    id: "delivery-verification",
+    badge: "02 · Output Guarantees",
+    title: "Delivery Verification & Anti-Cheat",
+    summary:
+      "Enforce clear output guarantees across APIs, big files, live streams, and GPU compute—backed by continuous quality and liveness checks so broken or fabricated responses never get paid.",
+    audienceLabel: "For autonomous workloads",
+    highlights: [
+      "Machine-readable guarantees for response format, required fields, and freshness",
+      "Integrity checks for multi-gigabyte file downloads and timed stream windows",
+      "Continuous quality and liveness checks catch silent or fabricated outputs",
+    ],
+  },
+  {
+    id: "sla-protection",
+    badge: "03 · Recourse & Yield",
+    title: "SLA Credits & Protection Pool",
+    summary:
+      "Receive instant downtime and failure credits on top of full refunds for protected workloads, backed by a dedicated Protection Pool where backers and opt-in buyers with idle funds earn yield.",
+    audienceLabel: "For buyers & backers",
+    highlights: [
+      "Automatic SLA credits paid on top of full refunds when protected providers fail",
+      "Buyer spending balances remain strictly isolated from Protection Pool risk",
+      "Protection backers and opt-in idle buyer funds earn yield for backing SLAs",
+    ],
+  },
+  {
+    id: "provider-tiers",
+    badge: "04 · Progressive Trust",
+    title: "Verified Provider Tiers",
+    summary:
+      "Start testing with a 2-minute non-custodial SDK, upgrade to zero-bond refund-protected status, or post a bond for SLA-protected workloads—with business and domain verification before any payout leaves a vault.",
+    audienceLabel: "For API & GPU providers",
+    highlights: [
+      "2-minute non-custodial SDK integration for immediate live testing",
+      "Zero-bond Verified tier gives buyers automatic refund confidence",
+      "Mandatory business and domain verification before any vault payout",
+    ],
+  },
+  {
+    id: "resolver",
+    badge: "05 · Dispute Resolution",
+    title: "Automated Dispute Resolution (The Resolver)",
+    summary:
+      "Resolve objective failures automatically in seconds, run evidence-backed reviews for subtle anomalies, and escalate high-value edge cases cleanly.",
+    audienceLabel: "For every transaction",
+    highlights: [
+      "Instant automated refunds in seconds when formats, fields, or timeouts fail",
+      "Signed delivery receipts ensure claims rely on proof, never guesswork",
+      "Structured human escalation reserved for high-value edge cases",
+    ],
+  },
+];
+
+export interface ResolutionStage {
+  stage: string;
+  speed: string;
+  title: string;
+  description: string;
+  triggers: string[];
+}
+
+export const RESOLUTION_STAGES: ResolutionStage[] = [
+  {
+    stage: "Stage 1",
+    speed: "In seconds",
+    title: "Instant Automated Resolution",
+    description:
+      "Objective failures resolve the moment a delivery check fails—returning funds and issuing SLA credits with zero support tickets.",
+    triggers: [
+      "Invalid format or missing required fields",
+      "Timed-out API or large file transfer",
+      "Mid-run GPU container health failure",
+    ],
+  },
+  {
+    stage: "Stage 2",
+    speed: "Minutes",
+    title: "Evidence-Backed Review",
+    description:
+      "Subtle quality anomalies and availability challenges are checked against provider-signed delivery receipts—never anyone's unverified word.",
+    triggers: [
+      "Stale or degraded output quality",
+      "Disputed non-delivery availability checks",
+      "Verified against signed delivery proof",
+    ],
+  },
+  {
+    stage: "Stage 3",
+    speed: "Edge cases",
+    title: "Human Escalation",
+    description:
+      "High-value or ambiguous disputes escalate to structured review with a complete, tamper-evident request and delivery record attached.",
+    triggers: [
+      "High-value enterprise workload claims",
+      "Complex multi-window session disputes",
+      "Full signed audit trail preserved",
+    ],
+  },
+];
+
 export interface FaqEntry {
   id: string;
   question: string;
@@ -260,27 +391,39 @@ export interface FaqEntry {
 
 export const FAQ_ENTRIES: FaqEntry[] = [
   {
+    id: "privacy",
+    question: "Are my agent's payments and provider relationships public?",
+    answer:
+      "No. Mozayx settles payments through a private clearing layer so outside observers cannot map which buyer is paying which provider. Only your own owner key holds access to your encrypted spend history.",
+  },
+  {
+    id: "output-guarantees",
+    question: "How does Mozayx verify APIs, files, streams, and GPU compute?",
+    answer:
+      "Providers declare clear output guarantees—such as response format, required fields, freshness, file integrity, or uptime—and sign every delivery. Continuous quality and liveness checks ensure broken or fabricated responses do not get paid.",
+  },
+  {
+    id: "sla-credits",
+    question: "What is the difference between a refund and an SLA credit?",
+    answer:
+      "When a protected service fails or drops mid-run, unused funds refund immediately and an automatic SLA credit is paid on top from the dedicated Protection Pool. Buyer spending balances are strictly isolated and never used to cover other claims.",
+  },
+  {
+    id: "provider-tiers",
+    question: "How do API and GPU providers onboard and get verified?",
+    answer:
+      "Providers can start in 2 minutes with a non-custodial SDK, upgrade to a zero-bond Verified tier after completing business and domain verification, or post a bond to unlock SLA-protected status for mission-critical agent workloads.",
+  },
+  {
+    id: "resolver",
+    question: "How does The Resolver settle disputes without support tickets?",
+    answer:
+      "Objective failures like invalid data or timeouts resolve automatically in seconds. Subtle anomalies go through evidence-backed review using signed delivery receipts, while high-value edge cases escalate cleanly to human review.",
+  },
+  {
     id: "kyc",
-    question: "Do I need to complete identity verification to use Mozayx?",
+    question: "Do buyers need identity verification to use Mozayx?",
     answer:
-      "No. Buyers simply fund a spending wallet and set per-call or daily spending limits. Only providers receiving payouts complete verification.",
-  },
-  {
-    id: "gpu-stop",
-    question: "What happens if a GPU rental or stream stops halfway?",
-    answer:
-      "You only pay for the minutes that were actually delivered. Any remaining session budget unlocks back to your wallet right away, and SLA-backed providers trigger an automatic credit.",
-  },
-  {
-    id: "workloads",
-    question: "What kinds of services can my AI agent pay for?",
-    answer:
-      "REST APIs, AI model inference, live data feeds, large file downloads, and dedicated GPU containers.",
-  },
-  {
-    id: "refund-speed",
-    question: "How fast do refunds happen when something breaks?",
-    answer:
-      "Objective failures like invalid formats, missing fields, or timed-out deliveries trigger an automatic refund in seconds with no support tickets.",
+      "No. Buyers simply fund a spending balance and set per-call or daily spending limits. Only providers receiving payouts from Mozayx vaults complete business and domain verification.",
   },
 ];

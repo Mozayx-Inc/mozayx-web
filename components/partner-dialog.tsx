@@ -64,7 +64,7 @@ export function PartnerDialog({
 
       <DialogBackdrop className="fixed inset-0 z-50 bg-[#000000]/75 backdrop-blur-xs" />
 
-      <DialogContent className="fixed top-1/2 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#FCF5EE]/12 bg-[#0B0D0F] p-6 text-[#FCF5EE] shadow-2xl sm:p-7">
+      <DialogContent className="fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md overflow-y-auto rounded-2xl border border-[#FCF5EE]/12 bg-[#0B0D0F] p-6 text-[#FCF5EE] shadow-2xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <DialogTitle className="text-lg font-semibold tracking-[-0.02em] text-[#FCF5EE]">
